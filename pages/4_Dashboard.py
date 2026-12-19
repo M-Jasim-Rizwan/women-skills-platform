@@ -44,8 +44,8 @@ else:
                     st.image(item["image_url"])
             with col_info:
                 st.subheader(item["title"])
-                st.caption(f"{item.get('category', '')} • {item.get('city', '')}")
-                st.write(f"Starting from Rs. {(item.get('price') or 0):,.0f}")
+                st.caption(f"{item.get('category', '')} • {', '.join(filter(None, [item.get('city'), item.get('country')]))}")
+                st.write(f"Starting from {item.get('currency') or 'USD'} {(item.get('price') or 0):,.0f}")
 
                 with st.popover("Delete"):
                     st.write("Are you sure you want to delete this listing?")

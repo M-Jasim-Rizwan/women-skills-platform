@@ -32,12 +32,12 @@ if st.button("← Back to Marketplace"):
 
 # ---------- Listing details ----------
 st.title(item["title"])
-st.caption(f"{item.get('category', '')} • {item.get('city', '')}")
+st.caption(f"{item.get('category', '')} • {', '.join(filter(None, [item.get('city'), item.get('country')]))}")
 
 if item.get("image_url"):
     st.image(item["image_url"])
 
-st.subheader(f"Starting from Rs. {(item.get('price') or 0):,.0f}")
+st.subheader(f"Starting from {item.get('currency') or 'USD'} {(item.get('price') or 0):,.0f}")
 st.write(item.get("description", ""))
 
 # ---------- Seller info ----------

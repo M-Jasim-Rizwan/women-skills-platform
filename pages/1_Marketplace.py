@@ -58,7 +58,7 @@ else:
                 if item.get("image_url"):
                     st.image(item["image_url"])
                 category_label = html.escape(item.get("category") or "")
-                city_label = html.escape(item.get("city") or "")
+                city_label = html.escape(", ".join(filter(None, [item.get("city"), item.get("country")])))
                 st.markdown(
                     f"<span class='tag'>{category_label}</span> <span class='loc'>📍 {city_label}</span>",
                     unsafe_allow_html=True,
@@ -66,7 +66,7 @@ else:
                 st.subheader(item["title"])
                 price = item.get("price") or 0
                 st.markdown(
-                    f"<div class='price'>Rs. {price:,.0f} <span>starting price</span></div>",
+                    f"<div class='price'>{html.escape(item.get('currency') or 'USD')} {price:,.0f} <span>starting price</span></div>",
                     unsafe_allow_html=True,
                 )
                 desc = item.get("description") or ""
