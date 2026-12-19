@@ -1,8 +1,10 @@
 import streamlit as st
 from database import supabase
+from style import apply_style
 
-st.set_page_config(page_title="Seller Dashboard", page_icon="📊")
-st.title("📊 Seller Dashboard")
+st.set_page_config(page_title="Seller Dashboard", page_icon="🧵")
+apply_style()
+st.title("Seller Dashboard")
 
 user = st.session_state.get("user")
 if not user:

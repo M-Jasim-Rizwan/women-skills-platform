@@ -1,9 +1,11 @@
 import uuid
 import streamlit as st
 from database import supabase
+from style import apply_style
 
-st.set_page_config(page_title="Add Listing", page_icon="➕")
-st.title("➕ Add Your Skill")
+st.set_page_config(page_title="Add Listing", page_icon="🧵")
+apply_style()
+st.title("Add your skill")
 
 user = st.session_state.get("user")
 if not user:

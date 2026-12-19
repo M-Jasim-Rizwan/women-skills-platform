@@ -1,8 +1,12 @@
+import html
 import streamlit as st
 from database import supabase
+from style import apply_style
 
-st.set_page_config(page_title="Marketplace", page_icon="🛍️")
-st.title("🛍️ Marketplace")
+st.set_page_config(page_title="Marketplace", page_icon="🧵")
+apply_style()
+st.title("Marketplace")
+st.caption("Discover skilled women and book their services.")
 
 CATEGORIES = ["All", "Food", "Crafts", "Tutoring", "Design", "Beauty", "Other"]
 
@@ -35,16 +39,38 @@ if not listings:
     st.info("No listings found. Try a different search or filter.")
 else:
     st.caption(f"{len(listings)} listing(s) found")
+
+    st.markdown(
+        """
+        <style>
+        [data-testid="stImage"] img {
+            height: 190px; width: 100%; object-fit: cover; border-radius: 12px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
     cols = st.columns(3)
     for i, item in enumerate(listings):
         with cols[i % 3]:
             with st.container(border=True):
                 if item.get("image_url"):
                     st.image(item["image_url"])
+                category_label = html.escape(item.get("category") or "")
+                city_label = html.escape(item.get("city") or "")
+                st.markdown(
+                    f"<span class='tag'>{category_label}</span> <span class='loc'>📍 {city_label}</span>",
+                    unsafe_allow_html=True,
+                )
                 st.subheader(item["title"])
-                st.caption(f"{item.get('category', '')} • {item.get('city', '')}")
-                st.write(f"**Starting from Rs. {(item.get('price') or 0):,.0f}**")
-                st.write(item.get("description", ""))
+                price = item.get("price") or 0
+                st.markdown(
+                    f"<div class='price'>Rs. {price:,.0f} <span>starting price</span></div>",
+                    unsafe_allow_html=True,
+                )
+                desc = item.get("description") or ""
+                st.caption(desc[:90] + ("..." if len(desc) > 90 else ""))
                 if st.button("View details", key=f"view_{item['id']}"):
-                   st.session_state["selected_listing"] = item["id"]
-                   st.switch_page("pages/3_Listing_Details.py")
+                    st.session_state["selected_listing"] = item["id"]
+                    st.switch_page("pages/3_Listing_Details.py")

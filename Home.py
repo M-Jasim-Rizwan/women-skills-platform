@@ -1,8 +1,10 @@
 import streamlit as st
 from auth import sign_up, sign_in, sign_out
 from database import supabase
+from style import apply_style
 
 st.set_page_config(page_title="Women Skills Platform", page_icon="🧵")
+apply_style()
 
 if "user" not in st.session_state:
     st.session_state["user"] = None
@@ -19,30 +21,57 @@ def count_rows(table, column=None, value=None):
 
 
 # ---------- Hero ----------
-st.title("🧵 Women Skills Business Platform")
-st.subheader("Turn your skills into a small business, for free.")
-st.write(
-    "A simple and safe place where talented women showcase their work "
-    "and customers can discover, contact and book them."
+st.markdown(
+    """
+    <div class="hero">
+        <div class="badge">A global marketplace for women's skills</div>
+        <h1>Turn your skills into income.<br>Reach customers anywhere.</h1>
+        <p>List your service in minutes, get discovered by customers around the world,
+        and receive booking requests. Free for every woman entrepreneur.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
-c1, c2 = st.columns(2)
+c1, c2, c3 = st.columns(3)
 c1.metric("Skills listed", count_rows("listings", "status", "approved"))
 c2.metric("Women sellers", count_rows("profiles", "role", "seller"))
+c3.metric("Categories", 6)
 
 # ---------- How it works ----------
-st.divider()
-st.subheader("How it works")
-h1, h2, h3 = st.columns(3)
-with h1:
-    st.markdown("### 1. Create a profile")
-    st.write("Sign up as a seller and list your skill with photos and a starting price.")
-with h2:
-    st.markdown("### 2. Get discovered")
-    st.write("Customers search by skill, category and city to find you.")
-with h3:
-    st.markdown("### 3. Receive requests")
-    st.write("Buyers send booking requests and you see them on your dashboard.")
+st.markdown("## How it works")
+st.markdown(
+    """
+    <div class="steps">
+        <div class="step"><div class="num">1</div>
+            <h3>Create your profile</h3>
+            <p>Sign up as a seller and list your skill with photos and a starting price.</p></div>
+        <div class="step"><div class="num">2</div>
+            <h3>Get discovered</h3>
+            <p>Customers search by skill, category and location to find you.</p></div>
+        <div class="step"><div class="num">3</div>
+            <h3>Receive requests</h3>
+            <p>Buyers send booking requests and you manage them from your dashboard.</p></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ---------- Why this platform ----------
+st.markdown("## Built for women entrepreneurs")
+st.markdown(
+    """
+    <div class="features">
+        <div class="feature"><h3>Free to use</h3>
+            <p>No fees, no setup costs. Start selling your skills today.</p></div>
+        <div class="feature"><h3>Simple and safe</h3>
+            <p>Easy listing in a few steps, with a trusted and community-focused space.</p></div>
+        <div class="feature"><h3>Open to the world</h3>
+            <p>Showcase your work to customers across cities and countries.</p></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.divider()
 
@@ -67,7 +96,7 @@ if st.session_state["user"]:
 
 # ---------- Logged out ----------
 else:
-    st.subheader("Get started")
+    st.markdown("## Get started")
     tab1, tab2 = st.tabs(["Login", "Sign Up"])
 
     with tab1:
@@ -95,7 +124,7 @@ else:
                 ["seller", "buyer"],
                 format_func=lambda r: "Seller (I offer a skill or service)" if r == "seller" else "Buyer (I want to find services)",
             )
-            location = st.text_input("City / Area")
+            location = st.text_input("City / Country")
             submitted2 = st.form_submit_button("Create Account")
         if submitted2:
             if not full_name or not email2 or not password2:
