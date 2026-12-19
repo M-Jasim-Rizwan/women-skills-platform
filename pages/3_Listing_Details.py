@@ -4,7 +4,7 @@ import streamlit as st
 from database import supabase
 from style import apply_style
 
-st.set_page_config(page_title="Listing Details", page_icon="🧵")
+
 apply_style()
 
 listing_id = st.session_state.get("selected_listing")

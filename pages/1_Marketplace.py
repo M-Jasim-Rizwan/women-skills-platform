@@ -3,7 +3,7 @@ import streamlit as st
 from database import supabase
 from style import apply_style
 
-st.set_page_config(page_title="Marketplace", page_icon="🧵")
+
 apply_style()
 st.title("Marketplace")
 st.caption("Discover skilled women and book their services.")

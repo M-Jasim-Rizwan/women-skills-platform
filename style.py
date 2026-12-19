@@ -1,3 +1,6 @@
+import base64
+from pathlib import Path
+
 import streamlit as st
 
 CSS = """
@@ -8,8 +11,12 @@ html, body, p, h1, h2, h3, h4, label, button, input, textarea, select {
     font-family: 'Inter', sans-serif;
 }
 
-/* Default Streamlit chrome chhupao */
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {
+/* Default Streamlit chrome chhupao (navigation ko chhod kar) */
+#MainMenu, footer,
+[data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"],
+[data-testid="stToolbarActions"],
+[data-testid="stDecoration"] {
     display: none;
     visibility: hidden;
 }
@@ -90,3 +97,31 @@ h1, h2, h3 { color: #1F2937; letter-spacing: -0.02em; font-weight: 700; }
 
 def apply_style():
     st.markdown(CSS, unsafe_allow_html=True)
+
+
+def hero_image_css():
+    assets = Path(__file__).parent / "assets"
+    for name, mime in [("hero.jpg", "jpeg"), ("hero.jpeg", "jpeg"), ("hero.png", "png")]:
+        path = assets / name
+        if path.exists():
+            data = base64.b64encode(path.read_bytes()).decode()
+            return f"""
+            <style>
+            .hero {{
+                --hero-img: url("data:image/{mime};base64,{data}");
+                background-image:
+                    linear-gradient(90deg, rgba(30,27,75,0.93) 0%, rgba(30,27,75,0.72) 50%, rgba(30,27,75,0.25) 100%),
+                    var(--hero-img);
+                background-size: cover;
+                background-position: center right;
+            }}
+            @media (max-width: 768px) {{
+                .hero {{
+                    background-image:
+                        linear-gradient(rgba(30,27,75,0.85), rgba(30,27,75,0.85)),
+                        var(--hero-img);
+                }}
+            }}
+            </style>
+            """
+    return ""
