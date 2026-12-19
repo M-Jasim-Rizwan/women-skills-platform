@@ -77,6 +77,30 @@ h1, h2, h3 { color: #1F2937; letter-spacing: -0.02em; font-weight: 700; }
 .step p, .feature p { margin: 0; color: #6B7280; font-size: 0.95rem; }
 .feature { background: #F5F3FF; border: none; }
 
+/* Top navigation buttons */
+[data-testid="stTopNavLink"],
+header[data-testid="stHeader"] a {
+    background: #2563EB !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 0.4rem 1rem !important;
+    margin-right: 0.4rem !important;
+    font-weight: 600 !important;
+}
+[data-testid="stTopNavLink"] *,
+header[data-testid="stHeader"] a * {
+    color: #fff !important;
+}
+[data-testid="stTopNavLink"]:hover,
+header[data-testid="stHeader"] a:hover {
+    background: #1D4ED8 !important;
+}
+/* Jo page abhi khula hai uska rang thoda gehra */
+[data-testid="stTopNavLink"][aria-current="page"],
+header[data-testid="stHeader"] a[aria-current="page"] {
+    background: #1E3A8A !important;
+}
+
 /* Marketplace card elements */
 .tag {
     background: #EEF2FF; color: #4338CA; padding: 0.15rem 0.65rem;
