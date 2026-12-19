@@ -75,7 +75,7 @@ if submitted:
                 "buyer_contact": buyer_contact.strip(),
                 "message": message.strip(),
                 "preferred_date": preferred_date.isoformat(),
-            }).execute()
+            }, returning="minimal").execute()
             st.success("Your request has been sent! The seller will contact you soon.")
         except Exception as e:
             st.error(f"Could not send your request: {e}")
