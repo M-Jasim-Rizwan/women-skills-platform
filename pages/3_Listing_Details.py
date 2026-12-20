@@ -3,7 +3,7 @@ from datetime import date
 import streamlit as st
 from database import supabase
 from style import apply_style
-from email_utils import send_confirmation_email
+from email_utils import send_confirmation_email, send_seller_notification
 
 
 apply_style()
@@ -42,7 +42,7 @@ st.subheader(f"Starting from {item.get('currency') or 'USD'} {(item.get('price')
 st.write(item.get("description", ""))
 
 # ---------- Seller info ----------
-seller = supabase.table("profiles").select("full_name, location, bio").eq("id", item["user_id"]).execute().data
+seller = supabase.table("profiles").select("full_name, location, bio, email").eq("id", item["user_id"]).execute().data
 if seller:
     st.divider()
     st.subheader("About the seller")
@@ -86,12 +86,25 @@ if submitted:
             st.success("Your request has been sent! The seller will contact you soon.")
 
             seller_name = seller[0]["full_name"] if seller else "the seller"
+            date_text = preferred_date.strftime("%d %b %Y")
+
             send_confirmation_email(
                 buyer_email.strip(),
                 buyer_name.strip(),
                 item["title"],
                 seller_name,
-                preferred_date.strftime("%d %b %Y"),
+                date_text,
             )
+
+            if seller and seller[0].get("email"):
+                send_seller_notification(
+                    seller[0]["email"],
+                    seller_name,
+                    item["title"],
+                    buyer_name.strip(),
+                    contact,
+                    message.strip(),
+                    date_text,
+                )
         except Exception as e:
             st.error(f"Could not send your request: {e}")

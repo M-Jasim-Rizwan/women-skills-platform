@@ -11,6 +11,7 @@ def sign_up(email, password, full_name, role, location):
         "full_name": full_name,
         "role": role,
         "location": location,
+        "email": email,
     }).execute()
     return user
 
