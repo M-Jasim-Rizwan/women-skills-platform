@@ -3,6 +3,7 @@ from datetime import date
 import streamlit as st
 from database import supabase
 from style import apply_style
+from email_utils import send_confirmation_email
 
 
 apply_style()
@@ -57,27 +58,40 @@ st.subheader("Send a booking or inquiry request")
 
 with st.form("inquiry_form", clear_on_submit=True):
     buyer_name = st.text_input("Your name")
-    buyer_contact = st.text_input("Your phone number or email")
+    buyer_email = st.text_input("Your email (for confirmation)")
+    buyer_phone = st.text_input("Your phone number (optional)")
     message = st.text_area("Message", placeholder="Tell the seller what you need")
     preferred_date = st.date_input("Preferred date", min_value=date.today())
     submitted = st.form_submit_button("Send Request")
 
 if submitted:
-    if not buyer_name.strip() or not buyer_contact.strip():
-        st.error("Your name and contact details are required.")
-    elif len(buyer_contact.strip()) < 5:
-        st.error("Please enter a valid phone number or email.")
+    if not buyer_name.strip() or not buyer_email.strip():
+        st.error("Your name and email are required.")
+    elif "@" not in buyer_email or "." not in buyer_email:
+        st.error("Please enter a valid email address.")
     elif len(message) > 1000:
         st.error("Message must be 1000 characters or less.")
     else:
+        contact = buyer_email.strip()
+        if buyer_phone.strip():
+            contact += f" | {buyer_phone.strip()}"
         try:
             supabase.table("inquiries").insert({
                 "listing_id": item["id"],
                 "buyer_name": buyer_name.strip(),
-                "buyer_contact": buyer_contact.strip(),
+                "buyer_contact": contact,
                 "message": message.strip(),
                 "preferred_date": preferred_date.isoformat(),
             }, returning="minimal").execute()
             st.success("Your request has been sent! The seller will contact you soon.")
+
+            seller_name = seller[0]["full_name"] if seller else "the seller"
+            send_confirmation_email(
+                buyer_email.strip(),
+                buyer_name.strip(),
+                item["title"],
+                seller_name,
+                preferred_date.strftime("%d %b %Y"),
+            )
         except Exception as e:
             st.error(f"Could not send your request: {e}")
