@@ -115,6 +115,71 @@ header[data-testid="stHeader"] a[aria-current="page"] {
     .hero h1 { font-size: 1.9rem; }
     .hero { padding: 2rem 1.3rem; }
 }
+/* ===== Polish v2 ===== */
+.stApp { background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 380px); }
+
+/* Nav: ek hi indigo theme */
+[data-testid="stTopNavLink"],
+header[data-testid="stHeader"] a {
+    background: #4F46E5 !important;
+    box-shadow: 0 2px 6px rgba(79,70,229,0.25);
+    transition: all .2s;
+}
+[data-testid="stTopNavLink"]:hover,
+header[data-testid="stHeader"] a:hover {
+    background: #4338CA !important;
+}
+[data-testid="stTopNavLink"][aria-current="page"],
+header[data-testid="stHeader"] a[aria-current="page"] {
+    background: #1E1B4B !important;
+}
+/* Logo wale link ko pill na banao */
+header[data-testid="stHeader"] a:has(img) {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Listing cards */
+[class*="st-key-card_"] {
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 10px rgba(17,24,39,0.05);
+    transition: transform .2s, box-shadow .2s;
+}
+[class*="st-key-card_"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(79,70,229,0.18);
+}
+
+/* Buttons */
+.stButton > button {
+    border: 1.5px solid #4F46E5;
+    color: #4F46E5;
+    background: #fff;
+    transition: all .2s;
+}
+.stButton > button:hover {
+    background: #4F46E5;
+    border-color: #4F46E5;
+}
+.stButton > button:hover * { color: #fff !important; }
+
+/* Forms */
+[data-testid="stForm"] {
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    padding: 1.2rem;
+}
+
+/* Phone */
+@media (max-width: 768px) {
+    .block-container { padding: 1rem 0.9rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    [data-testid="stImage"] img { height: 160px !important; }
+}
 </style>
 """
 

@@ -54,7 +54,7 @@ else:
     cols = st.columns(3)
     for i, item in enumerate(listings):
         with cols[i % 3]:
-            with st.container(border=True):
+            with st.container(border=True, key=f"card_{item['id']}"):
                 if item.get("image_url"):
                     st.image(item["image_url"])
                 category_label = html.escape(item.get("category") or "")
